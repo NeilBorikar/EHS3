@@ -1,0 +1,21 @@
+1. Open VirtualBox.
+2. Click New.
+3. Enter Name: Student_VM.
+4. Select Linux → Ubuntu (64-bit).
+5. Attach Ubuntu ISO.
+6. Allocate RAM: 2 GB.
+7. Allocate storage: 20 GB.
+8. Click Finish.
+9. Start the VM.
+10. Select Install Ubuntu.
+11. Enter username: student.
+12. Enter a password of your choice.
+13. Complete installation.
+14. Restart the VM.
+15. Log in using your credentials.
+16. Open Terminal.
+17. Type:
+whoami
+
+
+Result: The username student is displayed, confirming successful login.
