@@ -1,0 +1,23 @@
+1. Open Docker Desktop.
+2. Wait until Docker Engine is running.
+3. Open PowerShell.
+4. Download Nginx image:
+docker pull nginx
+
+
+5. Create and run container:
+docker run -d --name mynginx -p 8080:80 nginx
+
+
+6. Check running container:
+docker ps
+
+
+7. Open Microsoft Edge.
+8. Enter:
+http://localhost:8080
+
+
+9. Check whether the Nginx welcome page appears.
+
+Result: Nginx website is successfully running inside a Docker container.
