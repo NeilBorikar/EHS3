@@ -1,0 +1,148 @@
+Q9. A student developed a Python Flask application and wants to deploy it on AWS. Explain how AWS Elastic Beanstalk simplifies deployment.
+Answer:
+
+AWS Elastic Beanstalk is a Platform as a Service (PaaS) that helps developers deploy and manage applications without manually managing all the underlying infrastructure.
+
+Features:
+1. Easy application deployment.
+2. Automatic resource provisioning.
+3. Supports Python, Java, PHP, Node.js and other platforms.
+4. Provides automatic scaling.
+5. Performs application health monitoring.
+6. Supports load balancing.
+7. Provides application logs.
+8. Integrates with other AWS services.
+How it works:
+1. Develop a Python Flask application.
+2. Prepare the application files.
+3. Create a ZIP package.
+4. Open AWS Elastic Beanstalk.
+5. Create a new application.
+6. Select the Python platform.
+7. Upload the ZIP package.
+8. Deploy the application.
+9. Elastic Beanstalk provisions the required AWS resources.
+10. Access the application using the generated URL.
+Conclusion: Elastic Beanstalk simplifies application deployment by managing infrastructure, deployment and monitoring automatically.
+
+Q10. List the steps to deploy a web application using AWS Elastic Beanstalk.
+Answer:
+1. Create a web application.
+2. Prepare the application files.
+3. Create a ZIP file containing the application.
+4. Log in to AWS Management Console.
+5. Search for Elastic Beanstalk.
+6. Click Create Application.
+7. Enter an application name.
+8. Select the platform, such as Python.
+9. Upload the application ZIP file.
+10. Configure the environment.
+11. Click Create Environment or Deploy.
+12. Wait for deployment to complete.
+13. Check the environment health.
+14. Copy the generated application URL.
+15. Open the URL in a browser.
+Conclusion: Elastic Beanstalk makes deploying and managing web applications easier.
+
+Q11. Apply the Elastic Beanstalk deployment workflow to deploy a web application. Illustrate the sequence of actions from application package creation to accessing the deployed application URL.
+Answer:
+
+Step 1: Create the Flask application
+
+Create a file named application.py.
+from flask import Flask
+
+application = Flask(__name__)
+
+@application.route('/')
+def home():
+    return "Welcome to AWS Elastic Beanstalk!"
+
+if __name__ == '__main__':
+    application.run()
+
+
+
+Step 2: Create requirements.txt
+Flask
+
+
+Step 3: Create ZIP package
+
+Include:
+- application.py
+- requirements.txt
+Compress these files into a ZIP file.
+
+Step 4: Deploy on Elastic Beanstalk
+1. Open AWS Console.
+2. Search Elastic Beanstalk.
+3. Click Create Application.
+4. Enter application name.
+5. Select Python platform.
+6. Upload the ZIP package.
+7. Configure the environment.
+8. Click Create Environment.
+Step 5: Verify deployment
+1. Wait for environment health to become Green/OK.
+2. Copy the generated environment URL.
+3. Open the URL in a browser.
+Expected output:
+Welcome to AWS Elastic Beanstalk!
+
+
+Deployment workflow:
+Create Flask Application
+
+Create ZIP Package
+
+Upload to Elastic Beanstalk
+
+Configure Environment
+
+Deploy Application
+
+Access Application URL
+
+
+
+Q12. During deployment of a web application using Elastic Beanstalk, the application is not accessible through the generated URL. Demonstrate how you would verify the deployment configuration and identify the source of the problem.
+Answer:
+
+The application may not be accessible due to incorrect configuration, deployment failure or application errors.
+
+Steps to troubleshoot:
+1. Open AWS Elastic Beanstalk.
+2. Select the application environment.
+3. Check the environment health.
+4. Verify whether the environment is Ready.
+5. Check the application deployment status.
+6. Verify the platform version.
+7. Check application logs.
+8. Verify the application entry-point file.
+9. Check dependencies in requirements.txt.
+10. Verify the application port and web server configuration.
+11. Check Security Group inbound rules.
+12. Verify that the environment URL is correct.
+Useful troubleshooting commands (if connected to the instance):
+sudo systemctl status httpd
+
+
+Check running processes:
+ps aux
+
+
+Check logs through the Elastic Beanstalk console or:
+sudo tail -n 50 /var/log/web.stdout.log
+
+
+Possible causes and solutions:
+Problem	Solution
+Deployment failed	Upload a corrected package
+Missing dependencies	Update requirements.txt
+Incorrect entry point	Correct application configuration
+Server error	Check application logs
+Network issue	Verify Security Groups
+Unhealthy environment	Check health events and logs
+
+Conclusion: Checking environment health, deployment logs, application configuration and network settings helps identify deployment errors.
