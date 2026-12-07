@@ -1,0 +1,140 @@
+Q5. An organization wants to store 10,000 images in the cloud and provide public access to selected images. Explain the steps to create an S3 bucket and upload objects.
+Answer:
+
+Amazon S3 is an object storage service provided by AWS. It is used to store files, images, videos, documents and backups.
+
+Steps to create an S3 bucket:
+1. Log in to AWS Management Console.
+2. Search for S3.
+3. Click Create Bucket.
+4. Enter a globally unique bucket name.
+5. Select the AWS Region.
+6. Configure Block Public Access settings.
+7. Keep public access blocked by default.
+8. Enable versioning if required.
+9. Click Create Bucket.
+Steps to upload images:
+1. Open the created bucket.
+2. Click Upload.
+3. Click Add Files or Add Folder.
+4. Select the images.
+5. Click Upload.
+6. Wait until the upload is completed.
+Steps to provide public access to selected images:
+1. Open the bucket.
+2. Select the required image.
+3. Configure the appropriate bucket policy or object access permissions.
+4. Ensure public access is intentionally allowed by the account and bucket settings.
+5. Open the object's URL in a browser to verify access.
+Conclusion: Amazon S3 provides scalable object storage and allows controlled access to stored images.
+
+Q6. What would happen if bucket public access is blocked? Explain how AWS S3 bucket permissions and policies control access.
+Answer:
+
+If public access is blocked, users cannot access S3 objects anonymously through public URLs.
+
+Only authorized users and services with appropriate permissions can access the objects.
+
+S3 access control methods:
+1. Bucket Policy: A JSON-based policy that controls access to the entire bucket or specific objects.
+2. IAM Policy: Defines which AWS users and roles can perform actions on S3.
+3. Block Public Access: Prevents public access through bucket policies and access control lists.
+4. Access Control List (ACL): Provides object-level or bucket-level permissions where ACLs are enabled.
+5. Pre-signed URL: Provides temporary access to a private object.
+Example of a bucket policy that allows public read access to objects:
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::my-demo-bucket/*"
+    }
+  ]
+}
+
+
+This policy allows anyone to read objects in the specified bucket, provided applicable Block Public Access settings do not prevent it.
+
+Conclusion: AWS S3 uses policies and permissions to control who can view, upload, modify or delete objects.
+
+Q7. A company wants to store project documents in Amazon S3 and allow selected users to access them. Apply the procedure to create an S3 bucket, upload files, and configure appropriate access permissions.
+Answer:
+
+Procedure:
+1. Log in to AWS Console.
+2. Search for Amazon S3.
+3. Click Create Bucket.
+4. Enter a unique bucket name.
+5. Select the region.
+6. Keep Block Public Access enabled.
+7. Create the bucket.
+8. Open the bucket.
+9. Click Upload.
+10. Select the project documents.
+11. Click Upload.
+Configure permissions:
+1. Open AWS IAM.
+2. Create an IAM policy.
+3. Specify the required S3 bucket.
+4. Allow only the required actions.
+5. Attach the policy to the selected IAM user or role.
+Example policy allowing selected users to list and download files:
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListBucket"
+      ],
+      "Resource": "arn:aws:s3:::my-project-bucket"
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject"
+      ],
+      "Resource": "arn:aws:s3:::my-project-bucket/*"
+    }
+  ]
+}
+
+
+Conclusion: S3 and IAM policies allow organizations to store documents securely and provide access only to selected users.
+
+Q8. Demonstrate how you would modify the permissions of an S3 bucket to change it from private access to public access for selected objects.
+Answer:
+
+Procedure:
+1. Log in to AWS Console.
+2. Open Amazon S3.
+3. Select the required bucket.
+4. Open the Permissions tab.
+5. Review Block Public Access settings.
+6. If public access is genuinely required, modify the applicable settings after authorization.
+7. Add a bucket policy that allows public read access only to the selected objects.
+8. Save the policy.
+9. Copy the selected object's URL.
+10. Open it in a browser to verify access.
+Example policy for selected objects:
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "s3:GetObject",
+      "Resource": [
+        "arn:aws:s3:::my-demo-bucket/public/image1.jpg",
+        "arn:aws:s3:::my-demo-bucket/public/image2.jpg"
+      ]
+    }
+  ]
+}
+
+
+Important: Keep private objects protected. Public access should be enabled only for intended objects. For private documents, pre-signed URLs are generally safer.
+
+Conclusion: S3 bucket policies can provide public read access to selected objects while keeping other objects private.
