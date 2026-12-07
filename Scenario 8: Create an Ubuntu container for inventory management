@@ -1,0 +1,39 @@
+1. Open Docker Desktop.
+2. Open PowerShell.
+3. Download Ubuntu image:
+docker pull ubuntu
+
+
+4. Create and enter container:
+docker run -it --name inventory ubuntu bash
+
+
+5. Check username:
+whoami
+
+
+6. Check directory:
+pwd
+
+
+7. Display files:
+ls
+
+
+8. Create inventory folder:
+mkdir inventory
+
+
+9. Check folder:
+ls
+
+
+10. Exit container:
+exit
+
+
+11. Verify container:
+docker ps -a
+
+
+Result: Ubuntu container is created, Linux commands are executed and the container is retained after exit.
