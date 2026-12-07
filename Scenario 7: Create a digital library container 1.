@@ -1,0 +1,31 @@
+1. Open Docker Desktop.
+2. Open PowerShell.
+3. Download image:
+docker pull nginx
+
+
+4. Create container:
+docker run -d --name library -p 8081:80 nginx
+
+
+5. Check container:
+docker ps
+
+
+6. Open browser:
+http://localhost:8081
+
+
+7. Stop container:
+docker stop library
+
+
+8. Restart container:
+docker start library
+
+
+9. Verify:
+docker ps
+
+
+Result: Digital library container is created, stopped and restarted successfully.
