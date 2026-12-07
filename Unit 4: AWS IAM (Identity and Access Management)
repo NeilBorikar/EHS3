@@ -1,0 +1,134 @@
+Q13. An organization has three employees: Admin, Developer and Auditor. Design suitable IAM roles and permissions for each user.
+Answer:
+
+AWS IAM is used to manage users, roles and permissions in AWS.
+
+The organization should follow the principle of least privilege.
+
+1. Admin
+
+Responsibilities:
+- Manage AWS resources.
+- Create and delete services.
+- Manage IAM users and policies.
+- Manage EC2 and S3.
+Permissions: Administrator-level permissions, assigned only to authorized administrators.
+
+2. Developer
+
+Responsibilities:
+- Develop and deploy applications.
+- Start and stop EC2 instances.
+- Upload and download application files.
+- Access required development resources.
+Permissions:
+- Required EC2 actions.
+- Required S3 actions.
+- Access to deployment services.
+- No unnecessary IAM administration permissions.
+3. Auditor
+
+Responsibilities:
+- Monitor AWS resources.
+- Review configurations.
+- Check logs and security settings.
+- Generate reports.
+Permissions:
+- Read-only access.
+- View EC2 and S3 configurations.
+- Read CloudTrail logs.
+- No permission to modify or delete resources.
+Employee	Role	Permissions
+Admin	Administrator	Full authorized management
+Developer	Developer	Limited development access
+Auditor	Read-only Auditor	View and audit resources
+
+Conclusion: IAM roles and policies provide controlled access to AWS resources based on job responsibilities.
+
+Q14. Explain the steps involved in implementing Role-Based Access Control (RBAC) using AWS IAM.
+Answer:
+
+RBAC stands for Role-Based Access Control.
+
+It is a security method in which permissions are assigned according to the user's job role.
+
+Steps to implement RBAC:
+1. Log in to AWS Console.
+2. Open IAM Dashboard.
+3. Identify organizational roles.
+4. Create IAM policies for each role.
+5. Define the required permissions.
+6. Create IAM roles or groups.
+7. Attach suitable policies to the roles or groups.
+8. Assign users to the appropriate groups or provide role access.
+9. Test permissions.
+10. Review and update permissions regularly.
+Example:
+Role	Access
+Administrator	Full management
+Developer	Application development
+Auditor	Read-only access
+
+Conclusion: RBAC improves security by giving users only the permissions required to perform their work.
+
+Q15. A user should be allowed to upload files to S3 but should not be able to delete them. Explain how IAM policies can be used to implement this requirement.
+Answer:
+
+IAM policies control the actions a user can perform on AWS resources.
+
+In this case:
+- The user should have permission to upload files.
+- The user should not have permission to delete files.
+Steps:
+1. Open AWS IAM Console.
+2. Select Policies.
+3. Click Create Policy.
+4. Choose JSON.
+5. Enter the following policy.
+6. Replace the bucket name with the actual bucket name.
+7. Create the policy.
+8. Attach the policy to the required IAM user or group.
+IAM Policy:
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject"
+      ],
+      "Resource": "arn:aws:s3:::my-demo-bucket/*"
+    }
+  ]
+}
+
+
+This allows uploading objects but does not grant permission to delete them.
+
+Important: Ensure that no other attached policy grants the user deletion permission. Also grant s3:ListBucket separately if listing bucket contents is required.
+
+Conclusion: IAM policies provide fine-grained control over S3 operations.
+
+Q16. Differentiate between the following.
+a) IAM User and IAM Role
+IAM User	IAM Role
+Represents an identity in AWS.	Provides a set of permissions that can be assumed.
+Can have long-term credentials.	Uses temporary credentials when assumed.
+Usually represents a person or application identity.	Commonly used by AWS services and users needing delegated access.
+Can be assigned policies directly.	Has policies attached to it.
+
+b) Managed Policy and Inline Policy
+Managed Policy	Inline Policy
+Created and managed separately.	Embedded directly into one IAM identity.
+Can be attached to multiple users, groups or roles.	Has a one-to-one relationship with its identity.
+Can be reused.	Cannot be reused independently.
+Easier to maintain centrally.	Managed with its associated identity.
+
+c) Authentication and Authorization
+Authentication	Authorization
+Verifies the identity of a user.	Determines what the user can access.
+Answers: Who are you?	Answers: What can you do?
+Uses passwords, MFA or access credentials.	Uses IAM policies and permissions.
+Happens before access is granted.	Determines the permitted actions.
+
+Example: Logging into AWS is authentication, while getting permission to launch an EC2 instance is authorization.
