@@ -1,0 +1,142 @@
+Q1. A startup wants a Linux server on the cloud to host its application. Explain the steps to create and access a virtual machine using AWS EC2.
+Answer:
+
+Amazon EC2 is an AWS service that provides virtual servers in the cloud. These virtual servers are called EC2 instances.
+
+Steps to create an EC2 instance:
+1. Open the AWS Management Console.
+2. Log in to your AWS account.
+3. Search for EC2 in the search bar.
+4. Click on EC2 Dashboard.
+5. Click on Launch Instance.
+6. Enter an instance name.
+7. Select an AMI (Amazon Machine Image), such as Ubuntu Linux.
+8. Select an instance type, such as t2.micro or an available equivalent.
+9. Create or select a Key Pair for secure access.
+10. Configure the Security Group:
+    - Allow SSH (Port 22).
+    - Allow HTTP (Port 80), if hosting a website.
+11. Configure storage as required.
+12. Click on Launch Instance.
+13. Wait until the instance state becomes Running.
+14. Select the instance and copy its Public IPv4 address.
+Steps to access the Linux EC2 instance:
+
+Open the terminal and execute:
+ssh -i "mykey.pem" ubuntu@PUBLIC_IP
+
+
+Replace mykey.pem with your downloaded key file and PUBLIC_IP with the instance's public IP address.
+
+Conclusion: An EC2 instance provides a scalable cloud-based virtual server that can be accessed remotely.
+
+Q2. A company launches an EC2 instance but users cannot access the web server running on port 80. Identify the probable cause and explain how to resolve it.
+Answer:
+
+The most probable cause is that the EC2 Security Group does not allow incoming HTTP traffic on port 80.
+
+Other possible causes:
+1. The web server is not installed.
+2. The web server is stopped.
+3. The instance does not have a public IP address.
+4. Network ACL rules are blocking traffic.
+5. The operating system firewall is blocking port 80.
+Steps to resolve the problem:
+
+Step 1: Configure Security Group
+1. Open AWS EC2 Dashboard.
+2. Select the running instance.
+3. Open the Security tab.
+4. Click on the attached Security Group.
+5. Select Inbound Rules.
+6. Click Edit Inbound Rules.
+7. Add the following rule:
+Type	Protocol	Port
+HTTP	TCP	80
+Source	IPv4	0.0.0.0/0
+
+Step 2: Install the web server
+
+Connect to the Ubuntu instance and execute:
+sudo apt update
+sudo apt install apache2 -y
+
+
+Step 3: Start Apache
+sudo systemctl start apache2
+
+
+Enable it automatically on boot:
+sudo systemctl enable apache2
+
+
+Step 4: Verify the web server
+sudo systemctl status apache2
+
+
+Open the following URL in a browser:
+http://PUBLIC_IP
+
+
+Conclusion: Allowing HTTP traffic in the Security Group and starting the web server resolves the common causes of this issue.
+
+Q3. Differentiate between the following AWS EC2 components.
+a) AMI and Instance
+AMI	Instance
+AMI stands for Amazon Machine Image.	Instance is a virtual server.
+It acts as a template.	It is created using an AMI.
+Contains OS and software configuration.	Runs applications and services.
+It can be reused to launch multiple instances.	It provides computing resources.
+
+Example: Ubuntu Server AMI is used to launch an EC2 instance.
+b) Security Group and Key Pair
+Security Group	Key Pair
+Controls network traffic.	Provides secure login authentication.
+Works like a virtual firewall.	Uses public and private keys.
+Allows or blocks network connections.	Used to connect to an EC2 instance.
+Controls ports such as 22 and 80.	Used for SSH authentication.
+
+c) Public IP and Private IP
+Public IP	Private IP
+Used to communicate over the internet.	Used for communication within private networks.
+Can be accessed from the internet if network rules allow it.	Not directly accessible from the public internet.
+Used for external access.	Used for internal communication.
+May change after stopping and restarting an instance unless an Elastic IP is used.	Generally remains associated with the instance's network interface.
+
+
+Q4. Demonstrate the sequence of steps required to launch an EC2 instance and configure it for secure remote access. Clearly indicate where AMI, Key Pair, Security Group, and Storage are used during the process.
+Answer:
+
+Procedure:
+1. Log in to AWS Management Console.
+2. Search for EC2.
+3. Click Launch Instance.
+4. Enter the instance name.
+5. Select an AMI such as Ubuntu Server.
+   - AMI provides the operating system template.
+6. Select the instance type.
+   - Determines CPU and memory resources.
+7. Create a Key Pair.
+   - Download the .pem file.
+   - It is used for secure SSH login.
+8. Configure the Security Group.
+   - Allow SSH on port 22.
+   - Set the source to your IP address.
+9. Configure Storage.
+   - Select the required EBS volume size.
+10. Review all configurations.
+11. Click Launch Instance.
+12. Wait until the instance becomes Running.
+13. Copy its public IP address.
+14. Open the terminal and connect using SSH.
+ssh -i "mykey.pem" ubuntu@PUBLIC_IP
+
+
+Role of each component:
+Component	Purpose
+AMI	Provides OS template
+Key Pair	Secure remote login
+Security Group	Controls network access
+Storage	Stores OS, files and applications
+
+Conclusion: EC2 provides secure remote access to cloud-based virtual machines using key pairs and network security rules.
