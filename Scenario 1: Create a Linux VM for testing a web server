@@ -1,0 +1,23 @@
+Scenario 1: Create a Linux VM for testing a web server
+1. Open VirtualBox.
+2. Click New.
+3. Enter Name: Ubuntu_VM.
+4. Select Type: Linux and Version: Ubuntu (64-bit).
+5. Select your downloaded Ubuntu ISO file.
+6. Allocate RAM: 2 GB and CPU: 2 cores.
+7. Create a virtual hard disk of 20 GB.
+8. Click Finish.
+9. Select the VM and click Start.
+10. Select Install Ubuntu.
+11. Set username and password.
+12. Complete installation and restart the VM.
+13. Open Ubuntu Terminal (Ctrl + Alt + T).
+14. Type:
+ip a
+
+
+15. Type:
+ping -c 4 google.com
+
+
+Result: Ubuntu VM is created and network connectivity is verified.
