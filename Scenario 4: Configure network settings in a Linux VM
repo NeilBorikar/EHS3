@@ -1,0 +1,21 @@
+1. Open VirtualBox.
+2. Select your VM.
+3. Click Settings.
+4. Click Network.
+5. Enable Network Adapter.
+6. Select NAT as network mode.
+7. Click OK.
+8. Start the VM.
+9. Open Ubuntu Terminal.
+10. Type:
+ip a
+
+
+11. Check the assigned IP address.
+12. Type:
+ping -c 4 google.com
+
+
+13. Check whether replies are received.
+
+Result: Network configuration and connectivity are verified.
