@@ -1,0 +1,27 @@
+1. Open VirtualBox.
+2. Click New.
+3. Enter Name: Development_VM.
+4. Select Linux → Ubuntu (64-bit).
+5. Attach Ubuntu ISO.
+6. Allocate RAM: 2 GB.
+7. Allocate CPU: 2 cores.
+8. Allocate storage: 20 GB.
+9. Click Finish.
+10. Start the VM.
+11. Install Ubuntu.
+12. Create username and password.
+13. Restart the VM.
+14. Open Terminal.
+15. Type:
+whoami
+
+
+16. Type:
+ip a
+
+
+17. Type:
+ping -c 4 google.com
+
+
+Result: Linux development VM is created and verified.
