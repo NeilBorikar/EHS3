@@ -1,0 +1,22 @@
+1. Open VirtualBox.
+2. Click New.
+3. Enter Name: Testing_VM.
+4. Select Linux → Ubuntu (64-bit).
+5. Attach Ubuntu ISO.
+6. Set RAM to 2 GB.
+7. Set storage to 20 GB.
+8. Click Finish.
+9. Start the VM.
+10. Select Install Ubuntu.
+11. Complete the installation.
+12. Restart the VM.
+13. Log in to Ubuntu.
+14. Open Terminal and type:
+ip a
+
+
+15. Check network access:
+ping -c 4 google.com
+
+
+Result: An isolated Linux testing environment is created successfully.
